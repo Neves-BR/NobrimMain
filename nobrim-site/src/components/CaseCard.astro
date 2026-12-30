@@ -15,7 +15,7 @@ const { clientName, industry, challenge, result, imageUrl, slug } = Astro.props;
   <img src={imageUrl} alt={`Case de sucesso: ${clientName}`} width="400" height="225" loading="lazy" class="case-img" />
   <div class="case-content">
     <span class="industry-tag">{industry}</span>
-    <h3>{clientName}</h3>
+    <h2>{clientName}</h2>
     <div class="case-details">
       <p><strong>Desafio:</strong> {challenge}</p>
       <p class="result-text"><strong>Impacto:</strong> {result}</p>
@@ -50,7 +50,7 @@ const { clientName, industry, challenge, result, imageUrl, slug } = Astro.props;
     letter-spacing: 0.05em;
     margin-bottom: 8px;
   }
-  h3 { margin-top: 0; margin-bottom: 16px; font-size: 1.5rem; }
+  h2 { margin-top: 0; margin-bottom: 16px; font-size: 1.5rem; }
   .case-details {
     margin-bottom: 24px;
     flex-grow: 1;
@@ -59,4 +59,14 @@ const { clientName, industry, challenge, result, imageUrl, slug } = Astro.props;
   }
   .result-text { color: var(--text-primary); margin-top: 8px; }
   .case-btn { text-align: center; width: 100%; display: block; }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .case-card { padding: 0; }
+  .case-img { height: 220px; }
+  .case-content { padding: 26px; }
+  .industry-tag { color: var(--accent-ink); }
+  .case-details { color: var(--text-secondary); }
+  .case-btn { border-radius: 12px; }
+
 </style>

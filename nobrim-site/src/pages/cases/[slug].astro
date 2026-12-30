@@ -74,11 +74,11 @@ const caseSchema = {
           <!-- Destaques Rápidos (Desafio x Resultado) -->
           <div class="highlights-grid">
             <div class="highlight-item challenge">
-              <h3>O Desafio</h3>
+              <h2>O Desafio</h2>
               <p>{challenge}</p>
             </div>
             <div class="highlight-item result">
-              <h3>Resultado Alcançado</h3>
+              <h2>Resultado Alcançado</h2>
               <p>{result}</p>
             </div>
           </div>
@@ -87,7 +87,7 @@ const caseSchema = {
         <!-- Imagem do Case -->
         {imageUrl && (
           <div class="case-featured-image">
-            <img src={imageUrl} alt={`Case de sucesso - ${clientName}`} />
+            <img src={imageUrl} alt={`Case de sucesso - ${clientName}`} loading="lazy" decoding="async" />
           </div>
         )}
 
@@ -345,16 +345,22 @@ const caseSchema = {
   .btn-primary {
     display: inline-block;
     padding: 12px 28px;
-    background-color: var(--btn-primary-bg, #0f172a);
-    color: #ffffff;
-    font-weight: 600;
-    border-radius: 8px;
+    background-color: #FF6A00;
+    color: #001B44;
+    font-weight: 700;
+    border-radius: 12px;
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: background-color .18s ease, transform .18s ease;
   }
 
   .btn-primary:hover {
-    opacity: 0.9;
+    background-color: #FF7514;
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary { transition: none; }
+    .btn-primary:hover { transform: none; }
   }
 
   /* Responsividade */
@@ -397,4 +403,12 @@ const caseSchema = {
       width: 100%;
     }
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .case-card-container { border-radius: var(--radius-xl); box-shadow: var(--shadow-md); border-top: 4px solid var(--accent-primary); padding: clamp(1.6rem, 5vw, 3rem); }
+  .badge-tag { background: rgba(255,106,0,.12); color: var(--accent-ink); border: 1px solid rgba(148,64,0,.55); }
+  .back-link { color: var(--accent-ink); font-weight: 600; }
+  @media (max-width: 700px) { .highlights-grid { grid-template-columns: 1fr; } .case-title { font-size: 2rem; } }
+
 </style>

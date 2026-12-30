@@ -1,18 +1,18 @@
+
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogList from '../components/BlogList.astro';
+import { getBlogPosts, wordpressConfigured } from '../lib/wordpress';
+const posts = await getBlogPosts();
+const hasPosts = posts.length > 0;
+const blogSchema = hasPosts ? {
+  "@context": "https://schema.org", "@type": "Blog",
+  "name": "Blog - Nobrim Soluções Corporativas",
+  "url": "https://www.nobrim.com.br/blog",
+  "description": "Artigos e insights sobre gestão empresarial, otimização de processos e governança.",
+  "blogPost": posts.map(p => ({ "@type": "BlogPosting", "headline": p.title, "datePublished": p.date, "url": `https://www.nobrim.com.br/blog/${p.slug}` }))
+} : undefined;
 ---
-
-<BaseLayout title="Blog" description="Conteúdos e insights da Nobrim." lang="pt-BR" robots="noindex,follow">
-  <section class="blog-placeholder">
-    <div class="container">
-      <h1>Insights em breve</h1>
-      <p>Estamos preparando conteúdos sobre gestão, processos e performance. Enquanto isso, conheça nossos materiais práticos na página de conteúdos.</p>
-      <a href="/conteudos" class="btn-primary">Ver conteúdos</a>
-    </div>
-  </section>
+<BaseLayout title="Blog e Insights" description="Acompanhe as últimas análises e tendências em gestão corporativa pela equipe de especialistas da Nobrim." lang="pt-BR" schema={blogSchema} robots={wordpressConfigured && hasPosts ? 'index,follow' : 'noindex,follow'}>
+  <BlogList posts={posts} lang="pt-BR" />
 </BaseLayout>
-
-<style>
-  .blog-placeholder { padding: var(--space-12) 0; text-align: center; }
-  .blog-placeholder p { margin-inline: auto; }
-</style>

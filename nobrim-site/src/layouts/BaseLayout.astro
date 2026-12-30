@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import Footer from '../components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -21,7 +22,7 @@ const {
   lang = 'pt-BR', 
   schema,
   ogType = 'website',
-  ogImage = '/og-image.png',
+  ogImage,
   robots = 'index,follow'
 } = Astro.props;
 
@@ -29,23 +30,21 @@ const siteUrl = Astro.site;
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const localeRoutes: Record<string, string> = {
-  '/': '/en/', '/sobre': '/en/about', '/servicos': '/en/services', '/cases': '/en/cases',
-  '/contato': '/en/contact', '/conteudos': '/en/resources', '/blog': '/en/blog', '/politica-de-privacidade': '/en/privacy',
-  '/404': '/en/404',
-  '/en': '/', '/en/about': '/sobre', '/en/services': '/servicos', '/en/cases': '/cases',
-  '/en/contact': '/contato', '/en/resources': '/conteudos', '/en/blog': '/blog', '/en/privacy': '/politica-de-privacidade',
-  '/en/404': '/404',
+  '/': '/en/', '/sobre': '/en/about/', '/servicos': '/en/services/', '/cases': '/en/cases/',
+  '/contato': '/en/contact/', '/conteudos': '/en/resources/', '/blog': '/en/blog/', '/politica-de-privacidade': '/en/privacy/',
+  '/en': '/', '/en/about': '/sobre/', '/en/services': '/servicos/', '/en/cases': '/cases/',
+  '/en/contact': '/contato/', '/en/resources': '/conteudos/', '/en/blog': '/blog/', '/en/privacy': '/politica-de-privacidade/',
 };
-let alternatePath = localeRoutes[currentPath];
-if (!alternatePath && currentPath.startsWith('/cases/')) {
-  alternatePath = '/en/cases';
-}
+// Sem hreflang para pagina sem equivalente no outro idioma (ex.: detalhe de case so em PT).
+const alternatePath = localeRoutes[currentPath];
+const is404 = currentPath === '/404' || currentPath === '/en/404';
 const alternateURL = alternatePath ? new URL(alternatePath, siteUrl) : undefined;
 const portugueseURL = lang === 'pt-BR' ? canonicalURL : alternateURL;
 const englishURL = lang === 'en' ? canonicalURL : alternateURL;
 
 // Garante que a imagem do OG seja sempre uma URL absoluta
-const imageURL = new URL(ogImage, canonicalURL).toString();
+const resolvedOgImage = ogImage ?? (lang === 'en' ? '/og-image-en.png' : '/og-image.png');
+const imageURL = new URL(resolvedOgImage, canonicalURL).toString();
 const ogLocale = lang === 'en' ? 'en_US' : 'pt_BR';
 const safeSchema = schema
   ? JSON.stringify(schema).replace(/</g, '\\u003c')
@@ -61,13 +60,14 @@ const pageTitle = title.includes('Nobrim') ? title : `${title} | Nobrim Soluçõ
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    <ClientRouter />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     
-    <!-- Canonical -->
-    <link rel="canonical" href={canonicalURL} />
-    {portugueseURL && <link rel="alternate" hreflang="pt-BR" href={portugueseURL} />}
-    {englishURL && <link rel="alternate" hreflang="en" href={englishURL} />}
-    {portugueseURL && <link rel="alternate" hreflang="x-default" href={portugueseURL} />}
+    <!-- Canonical e hreflang (404 nao declara canonical nem alternates) -->
+    {!is404 && <link rel="canonical" href={canonicalURL} />}
+    {!is404 && portugueseURL && <link rel="alternate" hreflang="pt-BR" href={portugueseURL} />}
+    {!is404 && englishURL && <link rel="alternate" hreflang="en" href={englishURL} />}
+    {!is404 && portugueseURL && <link rel="alternate" hreflang="x-default" href={portugueseURL} />}
     
     <!-- Preconnect & Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,19 +84,17 @@ const pageTitle = title.includes('Nobrim') ? title : `${title} | Nobrim Soluçõ
     <meta property="og:image:secure_url" content={imageURL} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`Banner de visualização - ${title}`} />
+    <meta property="og:image:alt" content={`${lang === 'en' ? 'Preview banner' : 'Banner de visualização'} - ${title}`} />
     <meta property="og:site_name" content="Nobrim Soluções Corporativas" />
     <meta property="og:locale" content={ogLocale} />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@nobrim" />
-    <meta name="twitter:creator" content="@nobrim" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
-    <meta name="twitter:image:alt" content={`Banner de visualização - ${title}`} />
+    <meta name="twitter:image:alt" content={`${lang === 'en' ? 'Preview banner' : 'Banner de visualização'} - ${title}`} />
     
     <!-- Schema.org JSON-LD -->
     {safeSchema && (
@@ -104,6 +102,7 @@ const pageTitle = title.includes('Nobrim') ? title : `${title} | Nobrim Soluçõ
     )}
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Pular para o conteÃºdo</a>
     <Header lang={lang} currentPath={Astro.url.pathname} />
     
@@ -120,5 +119,6 @@ const pageTitle = title.includes('Nobrim') ? title : `${title} | Nobrim Soluçõ
     <!-- Componente de Footer será inserido aqui -->
     <Footer lang={lang} />
     <Analytics />
+    <script>import '../scripts/nobrim-v2.js';</script>
   </body>
 </html>

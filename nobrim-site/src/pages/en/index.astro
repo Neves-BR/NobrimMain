@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
+import BlogPreview from '../../components/BlogPreview.astro';
 import LogosMarquee from '../../components/LogosMarquee.astro';
 
 // Schema.org for the English Home page
@@ -41,7 +42,7 @@ const homeSchema = {
     <div class="container">
       <div class="section-header text-center mb-12">
         <h2>Areas of Expertise</h2>
-        <h4>Targeted expertise for your company's most critical operational challenges.</h4>
+        <p class="section-subtitle">Targeted expertise for your company's most critical operational challenges.</p>
       </div>
       
       <div class="services-grid">
@@ -63,6 +64,8 @@ const homeSchema = {
       </div>
     </div>
   </section>
+
+  <BlogPreview lang="en" />
 
   <!-- 4. CTA Final -->
   <section class="cta-section py-20 text-center">
@@ -116,4 +119,18 @@ const homeSchema = {
     margin-left: auto;
     margin-right: auto;
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .container { max-width: 1220px; }
+  .py-20 { padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px; }
+  .card { text-align: left; display: flex; flex-direction: column; }
+  .card h3, .card p { text-align: left; margin-left: 0; margin-right: 0; }
+  .card h3 { padding-right: 3rem; }
+  .card p { flex: 1; }
+  .card a { margin-top: auto; padding-top: 1rem; }
+  .text-accent { color: var(--accent-ink); }
+  @media (max-width: 767px) { .card h3 { padding-right: 3.2rem; } }
+
 </style>

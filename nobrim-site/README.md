@@ -44,3 +44,11 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Blog com WordPress
+
+O blog consome artigos de um WordPress headless pela variável
+`WORDPRESS_API_URL`. Sem ela, o blog mostra "Insights em breve".
+Guia de publicação, conexão na Vercel e rebuild em
+[docs/wordpress-blog.md](docs/wordpress-blog.md). Modelo da variável
+em `.env.example`.

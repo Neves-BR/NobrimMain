@@ -1,0 +1,74 @@
+
+---
+import type { BlogPost } from '../lib/wordpress';
+interface Props { post: BlogPost; related: BlogPost[]; lang?: 'pt-BR' | 'en'; }
+const { post, related, lang = 'pt-BR' } = Astro.props;
+const isPt = lang === 'pt-BR';
+const basePath = isPt ? '/blog' : '/en/blog';
+const fmt = (d: string) => d ? new Date(d).toLocaleDateString(isPt ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
+const pageUrl = new URL(`${basePath}/${post.slug}`, Astro.site).toString();
+const shareText = encodeURIComponent(post.title);
+const shareUrl = encodeURIComponent(pageUrl);
+---
+<article class="post">
+  <header class="post-hero">
+    <div class="container narrow">
+      {post.date && <time datetime={post.date}>{fmt(post.date)}</time>}
+      <h1>{post.title}</h1>
+      {post.author && <p class="author">{isPt ? 'Por:' : 'By:'} <strong>{post.author}</strong></p>}
+      {post.categories.length > 0 && <p class="post-cats">{post.categories.map(c => <span>{c}</span>)}</p>}
+    </div>
+  </header>
+  <div class="container narrow">
+    {post.image && <img class="post-cover" src={post.image} alt={post.imageAlt || ''} loading="eager" />}
+    <div class="post-content" set:html={post.contentHtml} />
+    <div class="post-share" aria-label={isPt ? 'Compartilhar' : 'Share'}>
+      <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`} target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener" aria-label="X">X</a>
+    </div>
+    <div class="post-footer">
+      <a href={basePath} class="btn-secondary">&larr; {isPt ? 'Voltar para o Blog' : 'Back to Blog'}</a>
+    </div>
+    {related.length > 0 && (
+      <section class="related">
+        <h2>{isPt ? 'Insights Estratégicos' : 'Insights'}</h2>
+        <div class="related-grid">
+          {related.map(p => (
+            <article class="card">
+              {p.date && <time datetime={p.date}>{fmt(p.date)}</time>}
+              <h3>{p.title}</h3>
+              <p>{p.excerpt}</p>
+              <a href={`${basePath}/${p.slug}`} class="text-accent font-semibold">{isPt ? 'Ler Artigo' : 'Read Article'} &rarr;</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</article>
+<style>
+  .container{max-width:1220px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:820px}
+  .post-hero{padding:clamp(3.5rem,8vw,5.5rem) 0;text-align:center;color:#fff;background:linear-gradient(rgba(140,180,240,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,240,.10) 1px,transparent 1px),radial-gradient(760px 360px at 88% -80px,rgba(255,106,0,.18),transparent 62%),linear-gradient(155deg,#002A6B,var(--bg-primary-alt) 55%,#000F2A);background-size:44px 44px,44px 44px,auto,auto}
+  .post-hero h1{color:#fff;font-size:clamp(2.1rem,1.6rem+2.4vw,3.4rem);line-height:1.12;text-wrap:balance}
+  .post-hero time{color:var(--accent-light);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+  .author{color:var(--on-dark)}
+  .post-cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .post-cats span{border:1px solid rgba(255,179,126,.8);background:rgba(0,27,68,.45);color:var(--accent-light);border-radius:99px;padding:.3rem .85rem;font-size:.85rem;font-weight:600}
+  .post-cover{width:100%;max-height:480px;object-fit:cover;border-radius:8px 28px 8px 28px;margin:-2.2rem 0 2.4rem;box-shadow:var(--shadow-xl);position:relative}
+  .post-content{font-size:1.14rem;line-height:1.85;color:var(--text-primary)}
+  .post-content :global(h2),.post-content :global(h3){margin:2em 0 .7em;font-family:var(--font-display);line-height:1.25}
+  .post-content :global(p){margin-bottom:1.5em}
+  .post-content :global(ul),.post-content :global(ol){margin-bottom:1.5em;padding-left:24px}
+  .post-content :global(li){margin-bottom:.5em}
+  .post-content :global(img){max-width:100%;height:auto;border-radius:16px}
+  .post-content :global(blockquote){border-left:4px solid var(--accent-ink);padding-left:1.2rem;margin:2em 0;color:var(--text-secondary)}
+  .post-share{display:flex;gap:10px;flex-wrap:wrap;margin:3rem 0 1.5rem}
+  .post-share a{border:1.5px solid rgba(0,27,68,.55);border-radius:99px;padding:.55rem 1.1rem;font-weight:700;color:var(--text-primary)}
+  .post-share a:hover{background:var(--bg-primary-alt);color:#fff}
+  .post-footer{margin:2rem 0 4rem}
+  .related{margin-bottom:5rem}
+  .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+  .related time{color:var(--accent-ink);font-weight:700;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}
+</style>

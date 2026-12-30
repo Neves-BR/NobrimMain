@@ -18,6 +18,7 @@ const empresaLinks = isPt
       { name: 'Cases', url: '/cases' },
       { name: 'Contato', url: '/contato' },
       { name: 'Conteúdos', url: '/conteudos' },
+      { name: 'Blog', url: '/blog' },
       { name: 'Privacidade', url: '/politica-de-privacidade' },
     ]
   : [
@@ -26,6 +27,7 @@ const empresaLinks = isPt
       { name: 'Cases', url: '/en/cases' },
       { name: 'Contact', url: '/en/contact' },
       { name: 'Resources', url: '/en/resources' },
+      { name: 'Blog', url: '/en/blog' },
       { name: 'Privacy', url: '/en/privacy' },
     ];
 
@@ -55,14 +57,14 @@ const contatoItems = [
     <div class="footer-top">
       <div class="footer-brand">
         <a href={homeUrl} class="logo-link" aria-label="Nobrim Home">
-          <img src="/logo-nobrim.webp" alt="Nobrim Logo" width="160" height="auto" loading="lazy" />
+          <img src="/logo-nobrim.webp" alt="Nobrim Logo" width="160" height="160" loading="lazy" />
         </a>
         <p class="footer-tagline">{footerTagline}</p>
       </div>
 
       <div class="footer-nav">
         <div class="footer-nav-column">
-          <h4>{empresaTitle}</h4>
+          <h2>{empresaTitle}</h2>
           <ul>
             {empresaLinks.map((link) => (
               <li><a href={link.url}>{link.name}</a></li>
@@ -71,7 +73,7 @@ const contatoItems = [
         </div>
 
         <div class="footer-nav-column">
-          <h4>{servicosTitle}</h4>
+          <h2>{servicosTitle}</h2>
           <ul>
             {servicosLinks.map((link) => (
               <li><a href={link.url}>{link.name}</a></li>
@@ -80,7 +82,7 @@ const contatoItems = [
         </div>
 
         <div class="footer-nav-column">
-          <h4>{contatoTitle}</h4>
+          <h2>{contatoTitle}</h2>
           <ul class="contact-list">
             {contatoItems.map((item) => (
               <li>
@@ -95,12 +97,14 @@ const contatoItems = [
 
     <div class="footer-bottom">
       <p class="copyright-text">{copyright}</p>
-      <div class="developed-by">
-        <span>{developedBy}</span>
-        <a href="https://www.weemake.com.br" target="_blank" rel="noopener noreferrer" aria-label="WeeMake - desenvolvimento web e agencia digital">
-          <img src="/images/weemake-dark.png" alt="WeeMake - desenvolvimento web e agencia digital" width="230" height="50" loading="lazy" />
-        </a>
-      </div>
+      <div style="display:flex; justify-content:center; align-items:center; gap:8px;">
+                    <span>{developedBy}</span>
+                    <a href="https://www.weemake.com.br"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img src="https://www.weemake.com.br/assets/WeeMake%20Dark.png" alt="WeeMake - desenvolvimento web e agência digital" width="230" height="50" loading="lazy">
+                    </a>
+                </div>
     </div>
   </div>
 </footer>
@@ -151,7 +155,7 @@ const contatoItems = [
     gap: 32px;
   }
 
-  .footer-nav-column h4 {
+  .footer-nav-column h2 {
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 700;
@@ -214,30 +218,9 @@ const contatoItems = [
     margin: 0;
   }
 
-  .developed-by {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.875rem;
-  }
 
-  .developed-by a {
-    display: inline-flex;
-    align-items: center;
-    transition: opacity var(--transition-fast);
-  }
 
-  .developed-by a:hover {
-    opacity: 0.8;
-  }
 
-  .developed-by img {
-    width: 230px;
-    height: auto;
-    display: block;
-  }
 
   @media (max-width: 768px) {
     .footer-top {
@@ -254,13 +237,26 @@ const contatoItems = [
       max-width: 100%;
     }
 
-    .developed-by {
-      flex-direction: column;
-      gap: 12px;
-    }
 
-    .developed-by img {
-      width: 180px;
-    }
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .site-footer { background: var(--logo-navy); border-top: 3px solid var(--accent-primary); padding: 72px 0 36px; }
+  .footer-brand .logo-link img { width: 138px; border-radius: 0; }
+  .footer-tagline { color: var(--on-dark); font-size: .95rem; }
+  .footer-nav-column h2 { position: relative; padding-bottom: .7rem; margin-bottom: 1.15rem; letter-spacing: .1em; font-size: .85rem; }
+  .footer-nav-column h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 34px; height: 3px; border-radius: 99px; background: var(--accent-primary); }
+  .footer-nav-column a { color: rgba(255,255,255,.82); display: inline-block; transition: color .2s ease, transform .2s ease; }
+  .footer-nav-column a:hover { color: var(--accent-light); transform: translateX(4px); text-decoration: none; }
+  .contact-label { color: var(--accent-light); font-weight: 700; }
+  .contact-value { color: rgba(255,255,255,.92); overflow-wrap: anywhere; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); flex-direction: row; justify-content: space-between; text-align: left; }
+  .copyright-text { color: var(--on-dark); }
+  @media (max-width: 768px) {
+    .footer-nav { grid-template-columns: repeat(2, 1fr); }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 479px) { .footer-nav { grid-template-columns: 1fr; } }
+
 </style>

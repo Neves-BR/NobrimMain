@@ -35,13 +35,13 @@ const contactSchema = {
       <div class="contact-grid">
         <div class="contact-info">
           <div class="info-block">
-            <h3>Nossos Contatos</h3>
+            <h2>Nossos Contatos</h2>
             <p><strong>E-mail:</strong> contato@nobrim.com.br</p>
             <p><strong>Telefone:</strong> +55 (71) 9285-8821</p>
           </div>
           
           <div class="info-block mt-8">
-            <h3>Escritório Matriz</h3>
+            <h2>Escritório Matriz</h2>
             <p class="text-secondary">
               Rua Francisco Drumond, 41<br/>
               Centro<br/>
@@ -51,7 +51,7 @@ const contactSchema = {
           </div>
 
           <div class="info-block mt-8">
-            <h3>Horário de Atendimento</h3>
+            <h2>Horário de Atendimento</h2>
             <p class="text-secondary">Com agendamento<br/></p>
           </div>
         </div>
@@ -86,4 +86,14 @@ const contactSchema = {
       padding: 24px;
     } 
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .py-20 { padding: clamp(3.6rem, 8vw, 5.6rem) 0; }
+  .contact-grid { background: var(--white); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-md); border-radius: var(--radius-xl); padding: clamp(1.4rem, 4vw, 3rem); gap: clamp(2rem, 5vw, 4rem); }
+  .info-block { padding: 1.2rem 1.3rem; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-primary); border-radius: 14px; }
+  .info-block + .info-block { margin-top: 1rem; }
+  .mt-8 { margin-top: 1rem; }
+  @media (max-width: 768px) { .contact-grid { padding: 1.2rem; border-radius: var(--radius-lg); } }
+
 </style>

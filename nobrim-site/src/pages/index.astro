@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import BlogPreview from '../components/BlogPreview.astro';
 import LogosMarquee from '../components/LogosMarquee.astro';
 
 // Schema.org para a Home (Organization, WebSite e FAQPage para AEO/AIO)
@@ -14,7 +15,7 @@ const homeSchema = {
       "alternateName": "Nobrim Soluções", // NOVO: Nome alternativo/curto
       "url": "https://www.nobrim.com.br",
       "logo": "https://www.nobrim.com.br/logo-nobrim.webp",
-      "image": "https://www.nobrim.com.br/imagem-institucional.webp", // NOVO: Imagem genérica da empresa/sede
+      "image": "https://www.nobrim.com.br/og-image.png", // NOVO: Imagem genérica da empresa/sede
       "description": "Consultoria empresarial brasileira especializada em diagnóstico organizacional, gestão da qualidade, otimização de processos e gestão de performance.",
       // NOVO: sameAs conecta as redes sociais e constrói o Knowledge Graph
       "sameAs": [
@@ -129,7 +130,7 @@ const homeSchema = {
     <div class="container">
       <div class="section-header text-center mb-12">
         <h2>Áreas de Atuação</h2>
-        <h4>Expertise direcionada para os desafios mais críticos da sua empresa.</h4>
+        <p class="section-subtitle">Expertise direcionada para os desafios mais críticos da sua empresa.</p>
       </div>
       
       <div class="services-grid">
@@ -165,6 +166,8 @@ const homeSchema = {
       </div>
     </div>
   </section>
+
+  <BlogPreview lang="pt-BR" />
 
   <!-- 4. CTA Final -->
   <section class="cta-section py-20 text-center">
@@ -219,4 +222,18 @@ const homeSchema = {
     margin-left: auto;
     margin-right: auto;
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .container { max-width: 1220px; }
+  .py-20 { padding-top: clamp(4rem, 8vw, 6rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+  .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px; }
+  .card { text-align: left; display: flex; flex-direction: column; }
+  .card h3, .card p { text-align: left; margin-left: 0; margin-right: 0; }
+  .card h3 { padding-right: 3rem; }
+  .card p { flex: 1; }
+  .card a { margin-top: auto; padding-top: 1rem; }
+  .text-accent { color: var(--accent-ink); }
+  @media (max-width: 767px) { .card h3 { padding-right: 3.2rem; } }
+
 </style>

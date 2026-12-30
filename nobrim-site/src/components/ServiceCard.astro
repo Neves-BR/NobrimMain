@@ -17,7 +17,7 @@ const plainDescription = description.replace(/<[^>]*>/g, '');
       <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
     </svg>
   </div>
-  <h3>{title}</h3>
+  <h2>{title}</h2>
   <p>{plainDescription}</p>
   <a href={linkUrl} class="card-link" aria-label={`Saber mais sobre ${title}`}>
     Descobrir mais <span aria-hidden="true">&rarr;</span>
@@ -34,7 +34,7 @@ const plainDescription = description.replace(/<[^>]*>/g, '');
     color: var(--accent-primary);
     margin-bottom: 16px;
   }
-  h3 {
+  h2 {
     margin-bottom: 12px;
     font-size: 1.25rem;
   }
@@ -50,4 +50,11 @@ const plainDescription = description.replace(/<[^>]*>/g, '');
     align-self: flex-start;
   }
   .card-link:hover { text-decoration: underline; }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .icon-wrapper { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; color: var(--accent-ink); background: linear-gradient(145deg, rgba(255,106,0,.16), rgba(255,106,0,.07)); border: 1px solid rgba(148,64,0,.55); margin-bottom: 20px; }
+  .card-link { color: var(--accent-ink); font-weight: 700; }
+  .card-link:hover { color: var(--accent-ink); }
+
 </style>

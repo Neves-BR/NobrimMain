@@ -79,9 +79,8 @@ const servicesSchema = {
   title="Nossos Serviços | Nobrim Soluções Corporativas" 
   description="Soluções práticas em Gestão da Qualidade, Padronização, Melhoria de Processos e Diagnóstico Empresarial."
   lang="pt-BR"
+  schema={servicesSchema}
 >
-  <!-- Injeção limpa do JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify(servicesSchema)} slot="head" />
 
   <div class="page-container py-20">
     <div class="container">
@@ -162,4 +161,11 @@ const servicesSchema = {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); 
     gap: 32px; 
   }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .container { max-width: 1220px; }
+  .py-20 { padding: clamp(3.6rem, 8vw, 5.6rem) 0; }
+  .grid-3 { gap: 26px; }
+
 </style>

@@ -28,4 +28,12 @@ const enUrl = isPt ? alternative : path;
   .lang-selector a:hover { color: var(--white); background: rgba(255,255,255,.1); text-decoration: none; }
   .lang-selector a.active { color: var(--accent-primary); background: rgba(255,106,0,.18); box-shadow: inset 0 0 0 1px rgba(255,106,0,.3); }
   .lang-selector span { color: rgba(255,255,255,.25); user-select: none; }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .lang-selector { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: 3px; gap: 2px; }
+  .lang-selector a { border-radius: 99px; color: rgba(255,255,255,.85); }
+  .lang-selector a.active { color: var(--bg-primary-alt); background: var(--accent-primary); box-shadow: none; }
+  .lang-selector span { display: none; }
+
 </style>

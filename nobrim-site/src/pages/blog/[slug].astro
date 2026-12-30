@@ -1,0 +1,25 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPost from '../../components/BlogPost.astro';
+import { getBlogPosts } from '../../lib/wordpress';
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post, related: posts.filter(p => p.slug !== post.slug && p.categories.some(c => post.categories.includes(c))).slice(0, 3) },
+  }));
+}
+const { post, related } = Astro.props;
+const articleSchema = {
+  "@context": "https://schema.org", "@type": "BlogPosting",
+  "headline": post.title, "description": post.excerpt, "datePublished": post.date,
+  ...(post.image ? { "image": post.image } : {}),
+  "author": { "@type": "Person", "name": post.author || "Equipe Nobrim" },
+  "publisher": { "@type": "Organization", "name": "Nobrim Soluções Corporativas",
+    "logo": { "@type": "ImageObject", "url": "https://www.nobrim.com.br/logo-nobrim.webp" } }
+};
+---
+<BaseLayout title={post.title} description={post.excerpt} lang="pt-BR" schema={articleSchema} ogType="article" ogImage={post.image}>
+  <BlogPost post={post} related={related} lang="pt-BR" />
+</BaseLayout>

@@ -1,0 +1,41 @@
+
+---
+import { getBlogPosts } from '../lib/wordpress';
+interface Props { lang?: 'pt-BR' | 'en'; }
+const { lang = 'pt-BR' } = Astro.props;
+const isPt = lang === 'pt-BR';
+const posts = (await getBlogPosts()).slice(0, 3);
+const basePath = isPt ? '/blog' : '/en/blog';
+const fmt = (d: string) => d ? new Date(d).toLocaleDateString(isPt ? 'pt-BR' : 'en-US', { day: '2-digit', month: 'long', year: 'numeric' }) : '';
+---
+{posts.length > 0 && (
+  <section class="blog-preview">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>{isPt ? 'Insights Estratégicos' : 'Insights'}</h2>
+        {isPt && <p class="section-subtitle">Artigos, estudos de caso e tendências do mercado corporativo, escritos por quem vive a operação na prática.</p>}
+      </div>
+      <div class="blog-preview-grid">
+        {posts.map(post => (
+          <article class="card">
+            {post.image && <img src={post.image} alt={post.imageAlt || ''} loading="lazy" />}
+            {post.date && <time datetime={post.date}>{fmt(post.date)}</time>}
+            <h3>{post.title}</h3>
+            <p>{post.excerpt}</p>
+            <a href={`${basePath}/${post.slug}`} class="text-accent font-semibold">{isPt ? 'Ler Artigo' : 'Read Article'} &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .blog-preview{padding:clamp(4rem,8vw,6rem) 0;background:var(--white)}
+  .container{max-width:1220px;margin:0 auto;padding:0 24px}
+  .text-center{text-align:center}
+  .blog-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin-top:2.5rem}
+  .card{display:flex;flex-direction:column}
+  .card img{width:calc(100% + 4.2rem);max-width:none;margin:-2.1rem -2.1rem 1.4rem;height:180px;object-fit:cover}
+  .card p{flex:1}
+  time{color:var(--accent-ink);font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em}
+</style>

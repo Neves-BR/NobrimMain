@@ -22,4 +22,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .privacy-page { padding: var(--space-12) 0; }
   .narrow { max-width: 800px; }
   .notice { padding: var(--space-4); background: var(--bg-secondary); border-left: 4px solid var(--accent-primary); }
+
+  /* repaginada visual: apenas CSS, textos preservados */
+
+  .privacy-page { padding: clamp(3.6rem, 8vw, 5.6rem) 0; }
+  .narrow { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: clamp(1.8rem, 5vw, 3.2rem); box-shadow: var(--shadow-md); }
+  .notice { border-radius: 12px; }
+
 </style>
