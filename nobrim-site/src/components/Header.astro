@@ -407,7 +407,10 @@ const navLinks = isPt
   .logo-link img { height: 68px; }
   @media (min-width: 1024px) {
     .header-container { justify-content: flex-start; }
-    #main-nav { margin-inline: auto; }
+    #main-nav { margin-inline: auto; width: max-content; max-width: 100%; }
+    .nav-list { width: max-content; max-width: 100%; justify-content: center; }
+    .nav-list > li { flex: 0 0 auto; width: max-content; margin: 0; padding: 0; }
+    .nav-item { width: max-content; white-space: nowrap; }
   }
   .nav-list { gap: .35rem; }
   .nav-item { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .55rem .95rem; border-radius: 99px; font-size: 1rem; line-height: 1; text-align: center; color: rgba(255,255,255,.88); }
