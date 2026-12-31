@@ -137,6 +137,7 @@ function spotlight() {
 }
 function parallax() {
   const img = document.querySelector('.hero-image-wrapper'); if (!img || reduced) return;
-  const on=()=>{ const y=Math.min(scrollY,700); img.style.transform=`translateY(${y*.06}px)`; };
-  addEventListener('scroll', on, {passive:true}); on();
+  const mq = matchMedia('(min-width: 861px)');
+  const on=()=>{ if (!mq.matches) { img.style.transform=''; return; } const y=Math.min(scrollY,700); img.style.transform=`translateY(${y*.06}px)`; };
+  addEventListener('scroll', on, {passive:true}); mq.addEventListener?.('change', on); on();
 }
