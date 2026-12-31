@@ -905,6 +905,10 @@ input:focus, textarea:focus, select:focus {
 .svc-tab-arrow { transition: transform .35s cubic-bezier(.22,1,.36,1), color .3s, opacity .3s; }
 @media (min-width: 861px) {
   .svc-tab[aria-selected="true"] { box-shadow: inset 4px 0 0 var(--accent-light), 0 18px 36px rgba(0,27,68,.28); }
+  /* Painel com a mesma altura da lista de abas: topo e base alinhados */
+  .svc-explorer { align-items: stretch; grid-template-rows: repeat(5, auto); }
+  .svc-panel { grid-row: 1 / span 5; align-self: stretch; height: 100%; min-height: 0; justify-content: flex-start; }
+  .svc-panel a { margin-top: auto; }
 }
 @media (max-width: 860px) {
   .svc-explorer { display: flex; flex-direction: column; gap: 0; }
