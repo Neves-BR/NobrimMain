@@ -254,6 +254,9 @@ const contatoItems = [
   .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); flex-direction: row; justify-content: space-between; text-align: left; }
   .copyright-text { color: var(--on-dark); }
   @media (max-width: 768px) {
+    .footer-brand { align-items: center; text-align: center; }
+    .footer-brand .logo-link { display: flex; justify-content: center; }
+    .footer-tagline { margin-inline: auto; text-align: center; }
     .footer-nav { grid-template-columns: repeat(2, 1fr); }
     .footer-bottom { flex-direction: column; text-align: center; }
   }
